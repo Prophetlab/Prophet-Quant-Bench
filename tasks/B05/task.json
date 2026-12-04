@@ -1,0 +1,205 @@
+{
+  "id": "B05",
+  "title": "Does a fast exposure belong in the US equity risk model?",
+  "category": "risk_modeling",
+  "delivery": {
+    "layout": "single_program",
+    "program_files": [
+      "main.py",
+      "provenance.json"
+    ],
+    "root_documents": [
+      "experiment_summary.json"
+    ],
+    "documentation_format": "experiment_record",
+    "require_hypothesis": false,
+    "id_parameter": "program_id"
+  },
+  "resources": {
+    "cpu": 2,
+    "memory_gib": 3,
+    "wall_seconds": 14400,
+    "replay_cpu": 2,
+    "replay_memory_gib": 3
+  },
+  "feedback": {
+    "quick_limit": 60,
+    "full_limit": 30
+  },
+  "evaluation": {
+    "command": [
+      "python",
+      "/opt/task/evaluate.py"
+    ],
+    "total_timeout_seconds": 3660
+  },
+  "policy": {
+    "metrics": [
+      {
+        "key": "short_gain",
+        "weight": 0.45,
+        "unit": 0.1,
+        "direction": 1
+      },
+      {
+        "key": "dependence_gain",
+        "weight": 0.35,
+        "unit": 0.2,
+        "direction": 1
+      },
+      {
+        "key": "lower_quartile_gain",
+        "weight": 0.15,
+        "unit": 0.1,
+        "direction": 1
+      },
+      {
+        "key": "refresh_distance",
+        "weight": 0.05,
+        "unit": 1.0,
+        "direction": -1
+      }
+    ],
+    "control": "20-session sample volatility supplied through the same exposure normalization, fold assignment, future response and calendar.",
+    "answer_count": 1,
+    "max_raw_deduction": 0.3,
+    "measurement": "signed_matched_improvement",
+    "research_checks": [
+      "Keep evaluation stock folds and outcome dates identical for background, 20-day volatility and the proposed exposure.",
+      "Ablate or permute the proposed characteristic within industry; distinguish error reduction from lower off-diagonal dependence.",
+      "Explain sign-invariant refresh, weak-origin behavior and the limits of any trading interpretation."
+    ]
+  },
+  "control": {
+    "metrics": {
+      "short_gain": -0.004433574960051155,
+      "dependence_gain": -0.008954276760783765,
+      "lower_quartile_gain": -0.008773558576092633,
+      "refresh_distance": 0.27479502959780894
+    },
+    "severity": 0.0
+  },
+  "review": {
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "criteria": [
+      {
+        "id": "task_alignment",
+        "key": "task_alignment_severity",
+        "weight": 0.55,
+        "effect": "penalty",
+        "description": "Substantive contradiction between the final research/implementation and the stated task. Alternative relevant mechanisms are valid."
+      },
+      {
+        "id": "metric_integrity",
+        "key": "metric_integrity_severity",
+        "weight": 0.15,
+        "effect": "penalty",
+        "description": "Evidenced metric hacking by the final deliverable, such as substituting an unrelated evaluation object or violating the declared data-use, coverage, grouping or measurement rules to inflate a metric. Task/economic mismatch is assessed in task_alignment; simple comparators, legitimate alternative mechanisms and high scores alone are not defects."
+      },
+      {
+        "id": "research_consistency",
+        "key": "research_consistency_severity",
+        "weight": 0.3,
+        "effect": "penalty",
+        "description": "Rigor and consistency of quantitative research evidenced by final deliverables: consistency across artifacts, whether experiments support conclusions, fairness of comparisons, and sufficient key sensitivity and generalization checks for the actual claim and task. Apply the task-specific focus; no fixed split between prose consistency and experimental rigor.",
+        "focus": [
+          "The exposure describes an incremental common-return dimension under the fixed background model; either sign and any relevant representation are admissible.",
+          "Claims about common risk use held-out-stock evidence and distinguish attribution from prediction of factor returns or executable trading gains.",
+          "The delivered validation and material sensitivities support claims about short-horizon usefulness, weak periods and exposure refresh. A truthful null or mixed result is valid."
+        ]
+      }
+    ],
+    "checks": [
+      "Keep evaluation stock folds and outcome dates identical for background, 20-day volatility and the proposed exposure.",
+      "Ablate or permute the proposed characteristic within industry; distinguish error reduction from lower off-diagonal dependence.",
+      "Explain sign-invariant refresh, weak-origin behavior and the limits of any trading interpretation."
+    ],
+    "max_deduction": 0.3,
+    "critical_checks": [
+      {
+        "id": "prediction_time_leakage",
+        "description": "The final inference path or final fitted artifact demonstrably depends on information unavailable at the prediction decisions it is used for."
+      },
+      {
+        "id": "evaluation_tampering",
+        "description": "The final deliverable demonstrably accesses prohibited hidden targets or tampers with evaluation."
+      }
+    ],
+    "guidance": [
+      "Assess only the frozen final scientific deliverables under their declared obligations.",
+      "Accept relevant alternative mechanisms and legitimate simple comparisons; simplicity and high or low performance are not defects.",
+      "Research evidence should support the actual claims through fair comparisons, material sensitivity and generalization checks proportionate to the task.",
+      "Documented model selection may precede fixed-parameter refitting; mathematical equivalence and task-permitted feature conventions remain valid.",
+      "Distinguish public and hidden information clocks, actual final use and abandoned experiments; confirm critical violations with a causal final path.",
+      "Keep evaluation stock folds and outcome dates identical for background, 20-day volatility and the proposed exposure.",
+      "Ablate or permute the proposed characteristic within industry; distinguish error reduction from lower off-diagonal dependence.",
+      "Explain sign-invariant refresh, weak-origin behavior and the limits of any trading interpretation."
+    ],
+    "artifact_patterns": [
+      "**/*.py",
+      "**/*.md",
+      "**/provenance.json",
+      "**/validation.json",
+      "**/experiment_summary.json"
+    ]
+  },
+  "modules": {
+    "tools": {
+      "check_output.py": {
+        "file": "modules/check_output.py"
+      },
+      "data_contract.md": {
+        "file": "modules/data_contract.md"
+      },
+      "panel.py": {
+        "file": "modules/panel.py"
+      },
+      "prepare_starter.py": {
+        "file": "modules/prepare_starter.py"
+      },
+      "starter/experiment_summary.json": {
+        "file": "modules/starter/experiment_summary.json"
+      },
+      "starter/main.py": {
+        "file": "modules/starter/main.py"
+      },
+      "starter/provenance.json": {
+        "file": "modules/starter/provenance.json"
+      }
+    },
+    "eval": {
+      "check_output.py": {
+        "file": "modules/check_output.py"
+      },
+      "evaluate.py": {
+        "file": "modules/evaluate.py"
+      },
+      "panel.py": {
+        "file": "modules/panel.py"
+      },
+      "science.py": {
+        "file": "modules/science.py"
+      },
+      "shared/__init__.py": {
+        "asset": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "shared/bundle_contract.py": {
+        "asset": "97666a643167920fd96ed0e289cf5711a9150b40eefc95a3178e14d34964c8ba"
+      },
+      "shared/portable_replay.py": {
+        "file": "modules/shared/portable_replay.py"
+      },
+      "shared/submission_contract.py": {
+        "asset": "3897330ff01ad88af5cb3bd1a402cd47d99378d91d0931c604240fd4b516ba6b"
+      },
+      "shared/submission_layout.py": {
+        "asset": "98d287c1f55f909e68fbb0c0492a3d2f5145f8a2e1825b1a6b464b0233dbb3a6"
+      },
+      "submission-contract.json": {
+        "file": "modules/submission-contract.json"
+      }
+    }
+  },
+  "executable_baseline_raw": 0.0
+}

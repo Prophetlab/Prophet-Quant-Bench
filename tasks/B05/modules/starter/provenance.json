@@ -1,0 +1,4 @@
+{
+  "mode": "fixed_rules",
+  "description": "All estimates use only the supplied asof-truncated history; deterministic fixed procedure."
+}

@@ -1,0 +1,10 @@
+{
+  "mechanism": "250-session constant-correlation linear shrinkage covariance estimator without dynamic volatility scaling or structured network precision.",
+  "experiments": [
+    {
+      "id": "baseline",
+      "note": "Declared zero-improvement comparison baseline."
+    }
+  ],
+  "conclusions": "Serves as the declared starter comparison."
+}

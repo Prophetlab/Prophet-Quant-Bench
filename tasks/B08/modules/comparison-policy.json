@@ -1,0 +1,11 @@
+{
+  "control": "Baseline 250-session sample variances with 50% constant-correlation shrinkage; the same months, names and observed hedge targets on both sides.",
+  "measurement": "signed_matched_improvement",
+  "sample": "The decision fixes the listing order and sector budgets. Pair each forecast with the native benchmark on the identical next-month session grid, including exits. Freeze the finite realized target mask independently of the forecast. Pool observed target SSE and sum of squares. For QLIKE, use the observed covariance principal submatrix, equal valid days per month, equal complete months per split.",
+  "metrics": "Feedback contains candidate minus benchmark, including for QLIKE (lower is better). GMV Sharpe gain is diagnostic only. Native values and benchmark origins are in diagnostics.scoring.observed and anchor. The explicit scoring controls below prevent a second baseline subtraction.",
+  "matched_control_metrics": {
+    "peer_hedge_r2": 0.0,
+    "qlike_loss": 0.0,
+    "gmv_sharpe_gain": 0.0
+  }
+}

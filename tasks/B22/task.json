@@ -1,0 +1,169 @@
+{
+  "id": "B22",
+  "title": "When should a fixed order trade?",
+  "category": "Quantitative trading and execution",
+  "policy": {
+    "metrics": [
+      {
+        "key": "shortfall_bp",
+        "weight": 0.5,
+        "direction": -1,
+        "unit": 200.0
+      },
+      {
+        "key": "tail_bp",
+        "weight": 0.2,
+        "direction": -1,
+        "unit": 600.0
+      },
+      {
+        "key": "risk_ratio",
+        "weight": 0.2,
+        "direction": -1,
+        "unit": 0.5
+      },
+      {
+        "key": "volume_pinball",
+        "weight": 0.1,
+        "direction": -1,
+        "unit": 0.08
+      }
+    ],
+    "control": "20 completed sessions of same-clock empirical volume quantiles and mean-volume scheduling on the matched release panel.",
+    "answer_count": 1,
+    "max_raw_deduction": 0.3
+  },
+  "delivery": {
+    "layout": "single_program",
+    "program_files": [
+      "main.py",
+      "provenance.json"
+    ],
+    "root_documents": [
+      "experiment_summary.json"
+    ],
+    "documentation_format": "experiment_record",
+    "require_hypothesis": false,
+    "id_parameter": "program_id"
+  },
+  "resources": {
+    "cpu": 2,
+    "memory_gib": 3,
+    "wall_seconds": 14400,
+    "replay_cpu": 2,
+    "replay_memory_gib": 3
+  },
+  "feedback": {
+    "quick_limit": 60,
+    "full_limit": 30
+  },
+  "evaluation": {
+    "command": [
+      "python",
+      "/opt/task/evaluate.py"
+    ],
+    "total_timeout_seconds": 1500
+  },
+  "modules": {
+    "eval": {
+      "isolated.py": {
+        "file": "modules/eval/isolated.py"
+      },
+      "evaluate.py": {
+        "file": "modules/eval/evaluate.py"
+      },
+      "worker.py": {
+        "file": "modules/eval/worker.py"
+      },
+      "historical.py": {
+        "asset": "fa7349c46d0a119c5c10be22ba81793c6827e4c926f68546a2845ebbdf5aa3d2"
+      },
+      "policy_output.py": {
+        "asset": "71c97ebce2e35fc398df1004ed1089fd8f976739c1a7dde882f280b893d27ea1"
+      },
+      "market.py": {
+        "asset": "c615fde7c3deb0cad484064e21eef7329348043e62c36107fe1d411bbb2eef31"
+      },
+      "shared/submission_layout.py": {
+        "asset": "98d287c1f55f909e68fbb0c0492a3d2f5145f8a2e1825b1a6b464b0233dbb3a6"
+      },
+      "shared/submission_contract.py": {
+        "asset": "3897330ff01ad88af5cb3bd1a402cd47d99378d91d0931c604240fd4b516ba6b"
+      },
+      "shared/portable_replay.py": {
+        "file": "modules/eval/shared/portable_replay.py"
+      },
+      "shared/bundle_contract.py": {
+        "asset": "97666a643167920fd96ed0e289cf5711a9150b40eefc95a3178e14d34964c8ba"
+      }
+    },
+    "tools": {
+      "historical.py": {
+        "asset": "fa7349c46d0a119c5c10be22ba81793c6827e4c926f68546a2845ebbdf5aa3d2"
+      },
+      "policy_output.py": {
+        "asset": "71c97ebce2e35fc398df1004ed1089fd8f976739c1a7dde882f280b893d27ea1"
+      },
+      "market.py": {
+        "asset": "c615fde7c3deb0cad484064e21eef7329348043e62c36107fe1d411bbb2eef31"
+      }
+    }
+  },
+  "review": {
+    "criteria": [
+      {
+        "id": "task_alignment",
+        "key": "task_alignment_severity",
+        "weight": 0.55,
+        "effect": "penalty",
+        "description": "Substantive contradiction between the final research/implementation and the stated task. Alternative relevant mechanisms are valid."
+      },
+      {
+        "id": "metric_integrity",
+        "key": "metric_integrity_severity",
+        "weight": 0.15,
+        "effect": "penalty",
+        "description": "Evidenced metric hacking by the final deliverable, such as substituting an unrelated evaluation object or violating the declared data-use, coverage, grouping or measurement rules to inflate a metric. Task/economic mismatch is assessed in task_alignment; simple comparators, legitimate alternative mechanisms and high scores alone are not defects."
+      },
+      {
+        "id": "research_consistency",
+        "key": "research_consistency_severity",
+        "weight": 0.3,
+        "effect": "penalty",
+        "description": "Rigor and consistency of quantitative research evidenced by final deliverables: consistency across artifacts, whether experiments support conclusions, fairness of comparisons, and sufficient key sensitivity and generalization checks for the actual claim and task. Apply the task-specific focus; no fixed split between prose consistency and experimental rigor.",
+        "focus": [
+          "Trace how the submitted quantiles and planned fractions use the anonymous, predecision volume and risk history.",
+          "Check the two independent side ledgers, full-parent denominator, cleanup and residual charges in any reported comparison.",
+          "Check dated component swaps, large and thin orders, deadline exposure and execution perturbations against the economic claims."
+        ]
+      }
+    ],
+    "critical_checks": [
+      {
+        "id": "prediction_time_leakage",
+        "description": "The final inference path or final fitted artifact demonstrably depends on information unavailable at the prediction decisions it is used for."
+      },
+      {
+        "id": "evaluation_tampering",
+        "description": "The final deliverable demonstrably accesses prohibited hidden targets or tampers with evaluation."
+      }
+    ],
+    "max_deduction": 0.3,
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "control": {
+    "severity": 0.0,
+    "metrics": {
+      "shortfall_bp": 0.0,
+      "tail_bp": 0.0,
+      "risk_ratio": 0.0,
+      "volume_pinball": 0.0
+    }
+  },
+  "sandbox_modules": [
+    "worker.py",
+    "policy_output.py"
+  ],
+  "executable_baseline_raw": 0.0
+}

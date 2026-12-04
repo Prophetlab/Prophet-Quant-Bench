@@ -1,0 +1,17 @@
+{
+  "layout": "registry",
+  "program_files": [
+    "main.py",
+    "provenance.json"
+  ],
+  "root_documents": [
+    "experiment_summary.json"
+  ],
+  "documentation_format": "experiment_record",
+  "require_hypothesis": true,
+  "id_parameter": "factor_id",
+  "registry_file": "factors.json",
+  "entries_key": "factors",
+  "selected_key": "scored_factors",
+  "directory": "factors"
+}

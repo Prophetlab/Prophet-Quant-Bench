@@ -1,0 +1,1 @@
+Read /app/instruction.md and complete the research assignment. Write research files to /app/work and place the final deliverable in /app/submission. Use the evaluate tool for the development measurements specified in the assignment.

@@ -1,0 +1,102 @@
+{
+  "method": "Latest 20-session sample standard deviation of fractional daily returns.",
+  "role": "Declared comparison",
+  "public_validation": {
+    "metrics": {
+      "short_gain": -0.0021169936448407383,
+      "dependence_gain": -0.009654503335003216,
+      "lower_quartile_gain": -0.009155347402228231,
+      "refresh_distance": 0.24323485526253907
+    },
+    "objective_composite": -0.14632496555176622,
+    "origins": 47,
+    "first": "2019-01-31",
+    "last": "2022-11-30",
+    "horizons": {
+      "1": 0.001909921613310008,
+      "5": -0.0021169936448407383,
+      "20": -0.003359432666182804
+    },
+    "positive_frequency": 0.40425531914893614,
+    "stress_gain": -0.0037460974067859715
+  },
+  "calendar_years": {
+    "2019": {
+      "metrics": {
+        "short_gain": -0.003692567819433982,
+        "dependence_gain": -0.015628851607433953,
+        "lower_quartile_gain": -0.009149960797381895,
+        "refresh_distance": 0.26757114652804254
+      },
+      "objective_composite": -0.19500965500920917,
+      "origins": 12,
+      "first": "2019-01-31",
+      "last": "2019-12-31",
+      "horizons": {
+        "1": -0.00330557337235692,
+        "5": -0.003692567819433982,
+        "20": -0.005865239090552403
+      },
+      "positive_frequency": 0.3333333333333333,
+      "stress_gain": -0.006672433318910718
+    },
+    "2020": {
+      "metrics": {
+        "short_gain": -0.0037023910773463045,
+        "dependence_gain": -0.008834276107836733,
+        "lower_quartile_gain": -0.012663453006255099,
+        "refresh_distance": 0.18583479231670305
+      },
+      "objective_composite": -0.18771006498494458,
+      "origins": 12,
+      "first": "2020-01-31",
+      "last": "2020-12-31",
+      "horizons": {
+        "1": 0.002983886342619748,
+        "5": -0.0037023910773463045,
+        "20": -0.0025520176543601483
+      },
+      "positive_frequency": 0.3333333333333333,
+      "stress_gain": -0.0039714021296082995
+    },
+    "2021": {
+      "metrics": {
+        "short_gain": -3.788477277471188e-05,
+        "dependence_gain": -0.006227778426355597,
+        "lower_quartile_gain": -0.0027417096637697425,
+        "refresh_distance": 0.2572854381233425
+      },
+      "objective_composite": -0.0615440629839643,
+      "origins": 12,
+      "first": "2021-01-29",
+      "last": "2021-12-31",
+      "horizons": {
+        "1": -0.004422515610223221,
+        "5": -3.788477277471188e-05,
+        "20": -0.0024377320775337183
+      },
+      "positive_frequency": 0.4166666666666667,
+      "stress_gain": -0.0007710025552964961
+    },
+    "2022": {
+      "metrics": {
+        "short_gain": -0.0009367797520777019,
+        "dependence_gain": -0.007770071185966883,
+        "lower_quartile_gain": -0.011016414276851738,
+        "refresh_distance": 0.26397651579293435
+      },
+      "objective_composite": -0.13266838633570313,
+      "origins": 11,
+      "first": "2022-01-31",
+      "last": "2022-11-30",
+      "horizons": {
+        "1": 0.013336067955008645,
+        "5": -0.0009367797520777019,
+        "20": -0.002512133585566961
+      },
+      "positive_frequency": 0.5454545454545454,
+      "stress_gain": -0.003553502006650409
+    }
+  },
+  "scope": "Same public folds, controls, snapshots and mark ledger as each additional characteristic."
+}

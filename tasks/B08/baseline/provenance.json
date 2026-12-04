@@ -1,0 +1,4 @@
+{
+  "mode": "fixed_rules",
+  "description": "Declared comparison baseline: 250-session sample return variance combined with 50% constant-correlation linear shrinkage."
+}

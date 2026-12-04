@@ -1,0 +1,85 @@
+{
+  "public": [
+    {
+      "target": "/app/data/market-2013.npz",
+      "bytes": 1916631,
+      "sha256": "a259e51e9f47c70b6f7e44cc0bf2593273a77d50cfa66c63d2c139ba6c4ad831"
+    },
+    {
+      "target": "/app/data/mandate-2013.npz",
+      "bytes": 771722,
+      "sha256": "c4e2f47203a324133d5dfa957747fbbef6331b95b0b3af38b2d0be373b43e139"
+    },
+    {
+      "target": "/app/data/market-2014.npz",
+      "bytes": 1932494,
+      "sha256": "d93232fcb674cadb5df998ea375b3ac0b285ffd057909b34ca7e44230c5889e1"
+    },
+    {
+      "target": "/app/data/mandate-2014.npz",
+      "bytes": 771007,
+      "sha256": "f0cf04b2a136b4e9c78bbb2c6d5ce4d0023dbcc94a47909aa94a2627452b0610"
+    },
+    {
+      "target": "/app/data/market-2015.npz",
+      "bytes": 1948458,
+      "sha256": "5def263025a8db02f282ed90286e50b7cc7cb22ba840aebad175b16815d161e5"
+    },
+    {
+      "target": "/app/data/mandate-2015.npz",
+      "bytes": 796383,
+      "sha256": "9dd036ef7ea7e3d3facdb0ee31ccd191137dc0122158ebd21b9d3c1f80f75a1e"
+    },
+    {
+      "target": "/app/data/market-2016.npz",
+      "bytes": 1939173,
+      "sha256": "ccb870aeef31ed6e87428f5f829b5c9933a65a5d68edd9156f00019800dbbab1"
+    },
+    {
+      "target": "/app/data/mandate-2016.npz",
+      "bytes": 818292,
+      "sha256": "923f408cd45d64f8fc7b9ee0a86c8e6470da98ed0019ba551dc3ef7690ffcb84"
+    },
+    {
+      "target": "/app/data/market-2017.npz",
+      "bytes": 1926332,
+      "sha256": "3f6ad2f2ff338ade82e8ffd832f2a0fb168d517d054733b67e10c4db6f2f0908"
+    },
+    {
+      "target": "/app/data/mandate-2017.npz",
+      "bytes": 815720,
+      "sha256": "09af8043bb63a1ed200cfcf0c6a081d797418bae3b25210f3ad9956def6e293a"
+    },
+    {
+      "target": "/app/data/market-2018.npz",
+      "bytes": 1916121,
+      "sha256": "01aa499e12a275be28faf15315a985c405a7427598c975ecb46ec7ec3f61dcb2"
+    },
+    {
+      "target": "/app/data/mandate-2018.npz",
+      "bytes": 819150,
+      "sha256": "65ffdc59ad7be5c0c07d7830621636e29aca1f1e0c7f4b0b5aef4607f0b7a267"
+    },
+    {
+      "target": "/app/data/market-2019.npz",
+      "bytes": 1905782,
+      "sha256": "186daf86f6c7469c8ffb057ff28c5f685108be8077e1754894d0d1470cb5e894"
+    },
+    {
+      "target": "/app/data/mandate-2019.npz",
+      "bytes": 823531,
+      "sha256": "e85ab16cae656be638b4c203b2763e454399f64865eb1950154db5ab7861f36e"
+    },
+    {
+      "target": "/app/data/market-2020.npz",
+      "bytes": 1892474,
+      "sha256": "5d6573894e3e0cd0e05d09a45709ed9dfcb4df6e5c3170a55e1d24fd7c7071fd"
+    },
+    {
+      "target": "/app/data/mandate-2020.npz",
+      "bytes": 790267,
+      "sha256": "4705dfdfa229ebfdcdbc63f37dd7c643e215b7b4953843000466bddc612e7319"
+    }
+  ],
+  "hidden": []
+}

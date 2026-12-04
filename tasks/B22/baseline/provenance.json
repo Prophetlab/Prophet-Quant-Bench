@@ -1,0 +1,5 @@
+{
+  "mode": "fixed_rules",
+  "model_files": [],
+  "inputs": "Current anonymous snapshot and the twenty prior completed sessions. Numerical parameters are fixed. No external fitted files."
+}

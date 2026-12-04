@@ -1,0 +1,12 @@
+{
+  "layout": "single_program",
+  "program_files": [
+    "main.py",
+    "provenance.json"
+  ],
+  "root_documents": [
+    "experiment_summary.json"
+  ],
+  "documentation_format": "experiment_record",
+  "id_parameter": "program_id"
+}

@@ -1,0 +1,23 @@
+{
+  "baseline": "Baseline 250-session sample variances with 50% constant-correlation shrinkage; the same months, names and observed hedge targets on both sides.",
+  "normalization": "Q = 0.60 * (R2 - matched_R2) / 0.50 - 0.40 * (L - matched_L) / 1.00; GMV Sharpe is diagnostic.",
+  "origins": {
+    "peer_hedge_r2": "Baseline pooled R² on the same dates and target cells",
+    "qlike_loss": "Equal-month mean daily observed-marginal Gaussian loss of the baseline, on identical realized observation masks.",
+    "gmv_sharpe_gain": "Zero. The native metric already subtracts the matched baseline portfolio Sharpe."
+  },
+  "metrics": [
+    {
+      "key": "peer_hedge_r2",
+      "weight": 0.6,
+      "unit": 0.5,
+      "direction": 1
+    },
+    {
+      "key": "qlike_loss",
+      "weight": 0.4,
+      "unit": 1.0,
+      "direction": -1
+    }
+  ]
+}
