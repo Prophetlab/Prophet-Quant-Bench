@@ -1,4 +1,0 @@
-{
-  "mode": "fixed_rules",
-  "description": "Three-calendar-month fraction of retained next-fiscal-year forecasts strictly above the same brokerage/share-class/fiscal-period predecessor on an earlier availability day within 365 days; latest publication breaks predecessor-day ties; all eligible forecast rows form the denominator."
-}

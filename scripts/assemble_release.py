@@ -1,4 +1,4 @@
-"""Assemble four executable Harbor research tasks from this repository and its HF snapshot."""
+"""Assemble three executable Harbor research tasks from this repository and its HF snapshot."""
 import argparse
 import hashlib
 import json

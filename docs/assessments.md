@@ -2,7 +2,7 @@
 
 **Business Performance Assessment (0–1).** Each task combines financial metrics in predeclared units and applies its scientific-review deductions. Subtract the separately replayed executable baseline from the reviewed submission and clip the per-run difference to [0, 1]. An ineligible submission receives zero.
 
-**Research Capability Assessment (0–100).** Each task allocates 100 points across mathematics, financial reasoning, engineering, experimental design, research iteration and generalization. Two reviewers independently assess the same anonymous final submission and its public research evidence. Equal item ratings stand. A separate referee first grades disputed items blind, then checks the reviewers’ anonymized observations against the evidence and assigns each item its final points. Missing platform evidence can yield an interval. All 148 released capability outcomes are numeric.
+**Research Capability Assessment (0–100).** Each task allocates 100 points across mathematics, financial reasoning, engineering, experimental design, research iteration and generalization. Two reviewers independently assess the same anonymous final submission and its public research evidence. Equal item ratings stand. A separate referee first grades disputed items blind, then checks the reviewers’ anonymized observations against the evidence and assigns each item its final points. Missing platform evidence can yield an interval. All 112 released capability outcomes are numeric.
 
 **Cross-Period Gain Consistency Assessment (0–100).** Replay the same frozen submission and executable baseline on both complete windows. Let p and q be the development and evaluation objective gains before review deductions or clipping. If max(|p|, |q|) is below the task’s materiality floor, report N/A. Otherwise a nonpositive gain in either window receives zero. For two positive gains, report 100 × (1 − |p − q|/(p + q)). An unavailable replay is N/A. Gains and consistency are published together, so a reader can distinguish a small repeatable improvement from a large one.
 
@@ -19,7 +19,7 @@ python3 run.py prepare B08 --output ready/B08
 harbor run -p ready/B08 -a oracle
 ~~~
 
-The assembler verifies the hashes of task definitions, cards, code, market inputs and offline scientific dependencies. Each prepared task has its own environment, baseline, reference implementation and verifier. The outcome tables describe 148 previously completed submissions. To produce a new submission and development receipts:
+The assembler verifies the hashes of task definitions, cards, code, market inputs and offline scientific dependencies. Each prepared task has its own environment, baseline, reference implementation and verifier. The outcome tables describe 112 previously completed submissions. To produce a new submission and development receipts:
 
 ~~~sh
 python3 run.py solve B08 --harness example --test-feedback --output work/example

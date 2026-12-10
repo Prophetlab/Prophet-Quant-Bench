@@ -4,7 +4,7 @@ For the Harbor release, independent assessments and new research sessions, see t
 
 ## Files and environment
 
-The dataset package contains the assignments, typed rubrics, feedback-tool definitions, prompts and submission contracts. The replay-assets archive supplies the data and runtime dependencies. Its content-addressed store maps each file to one or more task paths. `tasks/B01.json` in that archive, for example, lists the inputs for the B01 development and evaluation periods. A single downloaded object can serve both periods or multiple tasks.
+The dataset package contains the assignments, typed rubrics, feedback-tool definitions, prompts and submission contracts. The replay-assets archive supplies the data and runtime dependencies. Its content-addressed store maps each file to one or more task paths. `tasks/B05.json` in that archive, for example, lists the inputs for the B05 development and evaluation periods. A single downloaded object can serve both periods or multiple tasks.
 
 Set `PQB_ASSETS`, or pass `--assets PATH` to either entry point. `python bench.py list` prints the assignment IDs. `python bench.py verify` verifies the repository and asset manifests. The science image is built from the supplied Python base image and hash-pinned wheels. Select a Docker engine with the standard `DOCKER_HOST` setting. Host-side temporary files use an ephemeral directory beside the replay assets, or the path selected by `PQB_TMPDIR`. Reserve at least 4 GiB for an evaluation container and space for the extracted data and Docker layers.
 
@@ -31,8 +31,8 @@ The initial agent-image build fetches the two pinned CLI distributions when the 
 To review a new submission, set `JUDGE_API_URL` to an HTTPS Chat Completions API base and `JUDGE_API_KEY` to its credential. `JUDGE_MODEL` selects an alternative review model when needed. Starting a fresh review sends the assignment, the selected final research files and measured quantities to the configured endpoint. The default model and reasoning setting are specified per task. Save the resulting `review.json` alongside the submission. The second command below reuses that adjudication offline. Keep the evaluator-owned receipt outside the submission.
 
 ```sh
-./score.sh B01 --submission ./work/b01/submission --output ./work/b01-evaluation
-./score.sh B01 --submission ./work/b01/submission --review ./work/b01-evaluation/review.json --output ./work/b01-replay
+./score.sh B05 --submission ./work/b05/submission --output ./work/b05-evaluation
+./score.sh B05 --submission ./work/b05/submission --review ./work/b05-evaluation/review.json --output ./work/b05-replay
 ```
 
 A review receipt binds the submission contents, task contract and measured quantities. A fresh independent review can differ; the receipt fixes that input for repeat evaluation. The B08 example uses the included comparator and its fixed review. Evaluation writes `measurement.json`, the applicable `review.json` and `verdict.json`.

@@ -1,13 +1,12 @@
 {
   "format": "prophetquant-framework-map/v1",
   "tasks": [
-    "B01",
     "B05",
     "B08",
     "B22"
   ],
   "map": "collection/files.json",
-  "map_sha256": "199e0610430359826d8117988a7def0034d24e66a19d9b62ae9f7dfc5fc1ade4",
-  "assets_sha256": "4b85cbedb25bd1c43d6b85582340b271e4858659c74c9b128337d10f262d0278",
+  "map_sha256": "25043d2c47925654c775e9c7f2caf78bc5ba03d4286c0ac164964a412366336f",
+  "assets_sha256": "ac6613e63cd8ad999b92711585050a08016deba7af712bbd812bf8379305708d",
   "archive": "releases/v05/prophetquantbench-replay-assets.zip"
 }
