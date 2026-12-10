@@ -1,0 +1,4 @@
+{
+  "mode": "fixed_rules",
+  "description": "Multi-horizon squared returns and calibrated high-low range determine marginal variances. A session-standardized, exponentially weighted correlation estimates spectral factors and thresholded sector and peer residuals. A fixed 15% blend toward 50%-shrunk sample correlations regularizes precision at identical marginal variances."
+}

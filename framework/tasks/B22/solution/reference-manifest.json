@@ -1,0 +1,14 @@
+{
+  "experiment_summary.json": {
+    "sha256": "63bf7a1d0bc5fc6df4e60afd8052e68951f0a4b60495ad713a7e36f3f90d7a26",
+    "bytes": 13657
+  },
+  "main.py": {
+    "sha256": "3699be3797ed3cf8d48fe3fe2310581c21f37a88502f260840d4d9514da31f0e",
+    "bytes": 1623
+  },
+  "provenance.json": {
+    "sha256": "b59750a3099fa213dab62f7c624a179280b02c43a6047eb794a21a24ec37c480",
+    "bytes": 190
+  }
+}

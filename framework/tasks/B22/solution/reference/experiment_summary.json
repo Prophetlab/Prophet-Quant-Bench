@@ -1,0 +1,378 @@
+{
+  "development_issue_dates": [
+    "2026-06-30",
+    "2026-10-02"
+  ],
+  "units": {
+    "shortfall_bp": "bp",
+    "tail_bp": "bp",
+    "risk_ratio": "fraction",
+    "volume_pinball": "normalized shares"
+  },
+  "mechanism": "A shrinkage estimate of current turnover pace rescales the historical quantiles with decaying horizon sensitivity. The scheduler budgets downside participation and displayed depth, discounts wide spreads, tilts capacity toward early risk relief, and guards against insufficient later capacity.",
+  "matched_losses": {
+    "baseline": {
+      "shortfall_bp": 359.09447023535586,
+      "tail_bp": 1279.4689029805645,
+      "risk_ratio": 0.617146817236438,
+      "volume_pinball": 0.4454104449795048
+    },
+    "reference": {
+      "shortfall_bp": 259.14289595467363,
+      "tail_bp": 999.7894213614767,
+      "risk_ratio": 0.40196057781271055,
+      "volume_pinball": 0.421406018707559
+    },
+    "twap": {
+      "shortfall_bp": 332.4526660095641,
+      "tail_bp": 1222.0182173060098,
+      "risk_ratio": 0.601430957204524,
+      "volume_pinball": 0.4454104449795048
+    },
+    "forecast_only": {
+      "shortfall_bp": 355.4884106499313,
+      "tail_bp": 1261.758507968411,
+      "risk_ratio": 0.607901584010336,
+      "volume_pinball": 0.421406018707559
+    },
+    "schedule_only": {
+      "shortfall_bp": 260.2794931944811,
+      "tail_bp": 1003.4083812312012,
+      "risk_ratio": 0.4024358455156985,
+      "volume_pinball": 0.4454104449795048
+    },
+    "latency_reference": {
+      "shortfall_bp": 267.54885288332724,
+      "tail_bp": 1042.4133365369273,
+      "risk_ratio": 0.4119220943689618,
+      "volume_pinball": 0.421406018707559
+    },
+    "latency_baseline": {
+      "shortfall_bp": 375.23228534805156,
+      "tail_bp": 1333.326697214551,
+      "risk_ratio": 0.6241512253145184,
+      "volume_pinball": 0.4454104449795048
+    },
+    "cap_reference": {
+      "shortfall_bp": 317.2436716379708,
+      "tail_bp": 1188.7731021625682,
+      "risk_ratio": 0.45226572224394357,
+      "volume_pinball": 0.421406018707559
+    },
+    "cap_baseline": {
+      "shortfall_bp": 417.1723979991718,
+      "tail_bp": 1428.4505334133203,
+      "risk_ratio": 0.6406671163366736,
+      "volume_pinball": 0.4454104449795048
+    }
+  },
+  "subperiod_losses": {
+    "baseline": {
+      "2026-06-30/08-14": {
+        "shortfall_bp": 356.3978552343963,
+        "tail_bp": 1200.2750099455138,
+        "risk_ratio": 0.6129627769066878,
+        "volume_pinball": 0.3983183105145971
+      },
+      "2026-08-17/10-02": {
+        "shortfall_bp": 361.68249671278693,
+        "tail_bp": 1336.478217875435,
+        "risk_ratio": 0.6211623727206951,
+        "volume_pinball": 0.4906062518820671
+      }
+    },
+    "reference": {
+      "2026-06-30/08-14": {
+        "shortfall_bp": 271.2393730918111,
+        "tail_bp": 1061.1507020587119,
+        "risk_ratio": 0.3882972089756256,
+        "volume_pinball": 0.377313486317886
+      },
+      "2026-08-17/10-02": {
+        "shortfall_bp": 247.53352527943431,
+        "tail_bp": 936.6892909823019,
+        "risk_ratio": 0.4150737438778324,
+        "volume_pinball": 0.4637230128801982
+      }
+    },
+    "forecast_only": {
+      "2026-06-30/08-14": {
+        "shortfall_bp": 354.1767048878754,
+        "tail_bp": 1198.1265851540397,
+        "risk_ratio": 0.6044846274334839,
+        "volume_pinball": 0.377313486317886
+      },
+      "2026-08-17/10-02": {
+        "shortfall_bp": 356.7472960457299,
+        "tail_bp": 1310.8248324257997,
+        "risk_ratio": 0.6111809450203349,
+        "volume_pinball": 0.4637230128801982
+      }
+    },
+    "schedule_only": {
+      "2026-06-30/08-14": {
+        "shortfall_bp": 272.5612449506891,
+        "tail_bp": 1060.706331158208,
+        "risk_ratio": 0.3884080800296103,
+        "volume_pinball": 0.3983183105145971
+      },
+      "2026-08-17/10-02": {
+        "shortfall_bp": 248.49230862308684,
+        "tail_bp": 943.0147746642235,
+        "risk_ratio": 0.4158987345392596,
+        "volume_pinball": 0.4906062518820671
+      }
+    }
+  },
+  "parent_diagnostics": {
+    "reference": {
+      "all": {
+        "parents": 584,
+        "pair": 259.14289595467363,
+        "buy": 200.05609425271885,
+        "sell": 318.22969765662833,
+        "assigned": 260.9003892284081,
+        "late": 0.13934042091980622,
+        "buy_late": 0.14683413718542968,
+        "sell_late": 0.13184670465418277,
+        "assigned_late": 0.13830482643741787,
+        "stress": 0.1189693151637291,
+        "bound_width_bp": 257.8635385704622,
+        "lower_cost_bp": 1.2793573842114603,
+        "upper_cost_bp": 259.14289595467363
+      },
+      "large": {
+        "parents": 292,
+        "pair": 337.16255926577224,
+        "buy": 288.07117642965784,
+        "sell": 386.2539421018867,
+        "assigned": 338.19365554299293,
+        "late": 0.212525987656278,
+        "buy_late": 0.2249035194602252,
+        "sell_late": 0.20014845585233076,
+        "assigned_late": 0.20943998893729598,
+        "stress": 0.1848494017757153,
+        "bound_width_bp": 387.1466963165765,
+        "lower_cost_bp": -49.98413705080415,
+        "upper_cost_bp": 337.16255926577224
+      },
+      "low": {
+        "parents": 214,
+        "pair": 234.63194896785043,
+        "buy": 126.60960261241813,
+        "sell": 342.6542953232828,
+        "assigned": 233.3411359474421,
+        "late": 0.09094610866077756,
+        "buy_late": 0.09147514571692132,
+        "sell_late": 0.09041707160463382,
+        "assigned_late": 0.09023561293031736,
+        "stress": 0.06728377564519465,
+        "bound_width_bp": 122.59235433398473,
+        "lower_cost_bp": 112.03959463386572,
+        "upper_cost_bp": 234.63194896785043
+      },
+      "overnight": {
+        "parents": 280,
+        "pair": 210.65925165473652,
+        "buy": 146.1243965803447,
+        "sell": 275.19410672912846,
+        "assigned": 226.4591263966851,
+        "late": 0.07782892922846418,
+        "buy_late": 0.08406010772872648,
+        "sell_late": 0.07159775072820189,
+        "assigned_late": 0.08188468847983103,
+        "stress": 0.07128527372062884,
+        "bound_width_bp": 174.59669759468727,
+        "lower_cost_bp": 36.06255406004927,
+        "upper_cost_bp": 210.65925165473652
+      },
+      "same_day": {
+        "parents": 304,
+        "pair": 303.7988841256683,
+        "buy": 249.73002631937925,
+        "sell": 357.86774193195726,
+        "assigned": 292.62260499446876,
+        "late": 0.19599574221446336,
+        "buy_late": 0.20465232221134047,
+        "sell_late": 0.18733916221758623,
+        "assigned_late": 0.19027074297730048,
+        "stress": 0.16288882701921617,
+        "bound_width_bp": 334.5566815744653,
+        "lower_cost_bp": -30.75779744879705,
+        "upper_cost_bp": 303.7988841256683
+      },
+      "volume_drought": {
+        "parents": 402,
+        "pair": 350.06810206546584,
+        "buy": 273.3654220792707,
+        "sell": 426.7707820516609,
+        "assigned": 352.48996545447676,
+        "late": 0.18155365104467738,
+        "buy_late": 0.1923692370558998,
+        "sell_late": 0.17073806503345498,
+        "assigned_late": 0.18129379915868532,
+        "stress": 0.15557441061348476,
+        "bound_width_bp": 348.7937750376268,
+        "lower_cost_bp": 1.2743270278389773,
+        "upper_cost_bp": 350.06810206546584
+      },
+      "tail": {
+        "parents": 80,
+        "pair": 999.7894213614767,
+        "buy": 976.9774928224915,
+        "sell": 1022.6013499004621,
+        "assigned": 1013.3398214758615,
+        "late": 0.6476025384540561,
+        "buy_late": 0.6620086735058333,
+        "sell_late": 0.6331964034022789,
+        "assigned_late": 0.6368359868492431,
+        "stress": 0.598538980847715,
+        "bound_width_bp": 1302.720117320478,
+        "lower_cost_bp": -302.93069595900135,
+        "upper_cost_bp": 999.7894213614767
+      }
+    },
+    "baseline": {
+      "all": {
+        "parents": 584,
+        "pair": 359.09447023535586,
+        "buy": 281.0833386336546,
+        "sell": 437.1056018370571,
+        "assigned": 360.94068423978865,
+        "late": 0.2608371830907116,
+        "buy_late": 0.2665587329330464,
+        "sell_late": 0.2551156332483767,
+        "assigned_late": 0.26294708454022475,
+        "stress": 0.19367156011299033,
+        "bound_width_bp": 411.3564203913404,
+        "lower_cost_bp": -52.26195015598455,
+        "upper_cost_bp": 359.09447023535586
+      },
+      "large": {
+        "parents": 292,
+        "pair": 449.76791953448384,
+        "buy": 383.25698097929524,
+        "sell": 516.2788580896724,
+        "assigned": 455.3177921758519,
+        "late": 0.36354261950301303,
+        "buy_late": 0.3717118799232113,
+        "sell_late": 0.35537335908281475,
+        "assigned_late": 0.3645647756335626,
+        "stress": 0.28094073854734,
+        "bound_width_bp": 566.4686936764443,
+        "lower_cost_bp": -116.70077414196044,
+        "upper_cost_bp": 449.76791953448384
+      },
+      "low": {
+        "parents": 214,
+        "pair": 373.2920393173661,
+        "buy": 251.22718064747957,
+        "sell": 495.3568979872526,
+        "assigned": 373.5843859827996,
+        "late": 0.25181070897013214,
+        "buy_late": 0.2513076421667505,
+        "sell_late": 0.2523137757735138,
+        "assigned_late": 0.2528035995800313,
+        "stress": 0.16418251533702077,
+        "bound_width_bp": 318.65923880890125,
+        "lower_cost_bp": 54.63280050846483,
+        "upper_cost_bp": 373.2920393173661
+      },
+      "overnight": {
+        "parents": 280,
+        "pair": 334.23235331371444,
+        "buy": 255.35480903626583,
+        "sell": 413.109897591163,
+        "assigned": 347.0344198398979,
+        "late": 0.2081167301859698,
+        "buy_late": 0.2127180582361635,
+        "sell_late": 0.20351540213577607,
+        "assigned_late": 0.211915151849274,
+        "stress": 0.15616574438263997,
+        "bound_width_bp": 361.4845973160838,
+        "lower_cost_bp": -27.252244002369405,
+        "upper_cost_bp": 334.23235331371444
+      },
+      "same_day": {
+        "parents": 304,
+        "pair": 381.99378845265727,
+        "buy": 304.7806685259864,
+        "sell": 459.2069083793281,
+        "assigned": 373.74908566074066,
+        "late": 0.30939549497665797,
+        "buy_late": 0.31614882804859645,
+        "sell_late": 0.3026421619047194,
+        "assigned_late": 0.30995018043978473,
+        "stress": 0.22821639039094468,
+        "bound_width_bp": 457.29099427644525,
+        "lower_cost_bp": -75.29720582378798,
+        "upper_cost_bp": 381.99378845265727
+      },
+      "volume_drought": {
+        "parents": 402,
+        "pair": 483.92179685679866,
+        "buy": 393.732246893891,
+        "sell": 574.1113468197063,
+        "assigned": 485.57687106015464,
+        "late": 0.32848201156407636,
+        "buy_late": 0.33601535517592795,
+        "sell_late": 0.3209486679522247,
+        "assigned_late": 0.3311379109564719,
+        "stress": 0.25043781259079034,
+        "bound_width_bp": 554.632433859232,
+        "lower_cost_bp": -70.71063700243336,
+        "upper_cost_bp": 483.92179685679866
+      },
+      "tail": {
+        "parents": 80,
+        "pair": 1279.4689029805645,
+        "buy": 1283.3351901501076,
+        "sell": 1275.6026158110212,
+        "assigned": 1320.9252302307736,
+        "late": 0.7479428387067214,
+        "buy_late": 0.7554390228088911,
+        "sell_late": 0.7404466546045517,
+        "assigned_late": 0.743485415998248,
+        "stress": 0.6946192004264706,
+        "bound_width_bp": 1694.6019653367289,
+        "lower_cost_bp": -415.13306235616454,
+        "upper_cost_bp": 1279.4689029805645
+      }
+    }
+  },
+  "interpretation": "On 584 development parents, the conditional forecast saved 3.61 bp with the historical scheduler. The inventory and capacity rule saved 98.81 bp with historical forecasts. The joint policy saved 99.95 bp under the charged residual mark. The component swaps show that most measured savings came from scheduling.",
+  "scope": "The oldest development dates concentrate in a small number of thin stocks. The upper-tail and terminal-bound figures quantify sensitivity to that mix. The stress experiments change timing and capacity separately on the same public parents. The assigned side is simulated.",
+  "execution_limits": "The joint policy owed 13.93% at expiry, compared with 26.08% for the historical curve. Large parents left 21.3% late, low-liquidity parents 9.1%, and the volume-drought group 18.2%. Single-session orders left 19.6% late and overnight orders 7.8%. Under the optimistic residual mark, average costs were 1.28 bp for the joint policy and -52.26 bp for the historical curve. This reverses the measured savings. Under the charged adverse mark, buy and sell savings were 81.03 and 118.88 bp.",
+  "matched_stresses_every_sixth_issue": {
+    "latency_60s": {
+      "candidate": {
+        "shortfall_bp": 290.962125929651,
+        "tail_bp": 1085.582734996618,
+        "risk_ratio": 0.5000614200155274,
+        "volume_pinball": 0.28473990732643983
+      },
+      "baseline": {
+        "shortfall_bp": 382.63476800958574,
+        "tail_bp": 1402.2241827192788,
+        "risk_ratio": 0.6705363170572938,
+        "volume_pinball": 0.29387637127605887
+      },
+      "parents": 118
+    },
+    "participation_2_5pct": {
+      "candidate": {
+        "shortfall_bp": 342.1849523386828,
+        "tail_bp": 1242.5337284993486,
+        "risk_ratio": 0.5493712974656128,
+        "volume_pinball": 0.28473990732643983
+      },
+      "baseline": {
+        "shortfall_bp": 418.32371229613426,
+        "tail_bp": 1469.1552648981074,
+        "risk_ratio": 0.692554806589206,
+        "volume_pinball": 0.29387637127605887
+      },
+      "parents": 118
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "main.py": {
+    "sha256": "7439c8cd2dd0dd13116affc75c5ef5002afddbb45bd1418be6a3a415f494c983",
+    "bytes": 469
+  },
+  "provenance.json": {
+    "sha256": "bf8a8b4660952647223905ffe1772b1c5f02acb35159d297abc0a5596f145088",
+    "bytes": 334
+  },
+  "revision_state.py": {
+    "sha256": "3fb4c417329bcb5c1a72426eb0cdd3502fae69f12651148404336d5c0a1c3b11",
+    "bytes": 3382
+  }
+}

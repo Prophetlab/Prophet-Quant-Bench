@@ -1,0 +1,16 @@
+{
+  "first": {
+    "model": "deepseek-flash",
+    "effort": "max",
+    "base_url": "https://your-responses-endpoint.example/v1",
+    "api_key_env": "FIRST_REVIEWER_API_KEY"
+  },
+  "second": {
+    "model": "gpt-6.2-sol",
+    "effort": "max"
+  },
+  "referee": {
+    "model": "gpt-6.2-astra",
+    "effort": "max"
+  }
+}

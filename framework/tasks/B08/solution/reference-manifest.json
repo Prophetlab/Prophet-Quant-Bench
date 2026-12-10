@@ -1,0 +1,22 @@
+{
+  "correlation_anchor.py": {
+    "sha256": "262351458e37ab8238eb26a7f3ba853a379d18b84a4b0b1f98480763104b4ebc",
+    "bytes": 896
+  },
+  "experiment_summary.json": {
+    "sha256": "e042cef545f2297ff05bf6fe954b33edac03dba8959c9b8a0ec7b9cc6c5254cf",
+    "bytes": 144708
+  },
+  "main.py": {
+    "sha256": "00e520e2eca941bb562ff212d0aaf4067231cc07058b2d81b465f316d76049f8",
+    "bytes": 808
+  },
+  "network_minvar.py": {
+    "sha256": "523140422d89ecede31e9ea268b664f2712cf33ff31fd06371f1e0d4bdd40fbe",
+    "bytes": 3744
+  },
+  "provenance.json": {
+    "sha256": "3f6d3221fd2cd7bd3c2a8e6967b92042cd1ae07639099cbce276750045a1b749",
+    "bytes": 378
+  }
+}

@@ -1,5 +1,7 @@
 # Running the benchmark
 
+For the Harbor release, independent assessments and new research sessions, see the [release workflow](../README.md#rebuild-the-research-environments). The commands below document the original v05 asset interface.
+
 ## Files and environment
 
 The dataset package contains the assignments, typed rubrics, feedback-tool definitions, prompts and submission contracts. The replay-assets archive supplies the data and runtime dependencies. Its content-addressed store maps each file to one or more task paths. `tasks/B01.json` in that archive, for example, lists the inputs for the B01 development and evaluation periods. A single downloaded object can serve both periods or multiple tasks.

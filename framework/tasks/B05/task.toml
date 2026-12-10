@@ -1,0 +1,15 @@
+schema_version = "1.4"
+[task]
+name = "prophetlab/b05"
+[metadata]
+category = "risk_modeling"
+[agent]
+timeout_sec = 14400
+[verifier]
+timeout_sec = 3780
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 3072
+storage_mb = 16384

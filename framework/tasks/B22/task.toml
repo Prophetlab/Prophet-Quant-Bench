@@ -1,0 +1,15 @@
+schema_version = "1.4"
+[task]
+name = "prophetlab/b22"
+[metadata]
+category = "Quantitative trading and execution"
+[agent]
+timeout_sec = 14400
+[verifier]
+timeout_sec = 1620
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 3072
+storage_mb = 16384
