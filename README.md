@@ -1,10 +1,28 @@
 # Prophet Quant Bench
 
-Prophet Quant Bench evaluates how a research agent handles a desk assignment, from dated observations and development experiments to a frozen executable submission. The released collection comprises three US equity tasks. Prophet Quant Datasets follows the same research and assessment design and reserves benchmark task families for evaluation. B08 is the benchmark demonstration on the dataset page.
+Prophet Quant Bench evaluates a research agent on a desk assignment, from dated market observations and development experiments to an executable submission. B05, B08 and B22 can be run independently with this framework and the [Hugging Face dataset](https://huggingface.co/datasets/HenryJ12/ProphetQuantBenchmark). The [benchmark article](https://prophet-lab.com/benchmarks/prophet-quant-bench/) describes the research settings.
 
-The [Hugging Face dataset](https://huggingface.co/datasets/HenryJ12/ProphetQuantBenchmark) supplies the assignments, dated inputs, assessment cards and results. The [benchmark article](https://prophet-lab.com/benchmarks/prophet-quant-bench/) describes the research settings.
+## Overall leaderboard
 
-## Tasks
+The overall leaderboard covers the three public tasks and the hidden set. For each model, we average its scored attempts within each task, then weight tasks equally. Gain consistency uses available pairs within each task. Ranks use unrounded means. All three leaderboard columns use a 0–100 scale.
+
+| Model | Business Performance Assessment | Research Capability Assessment | Cross-Period Gain Consistency Assessment |
+|---|---:|---:|---:|
+| GPT-6.2 Astra | 34.14 | 90.05 | 63.70 |
+| Claude Opus 5.5 | 33.45 | 86.14 | 70.06 |
+| GLM-5.4 | 26.32 | 80.63 | 63.19 |
+| Gemini 4 Carbon | 25.20 | 78.63 | 63.19 |
+| Qwen4-Max | 22.18 | 82.08 | 54.35 |
+| Hunyuan 4 | 19.32 | 81.58 | 56.02 |
+| Kimi K3.1 Pro | 18.69 | 78.59 | 54.81 |
+| DeepSeek-V4.1-Flash-1017 | 18.46 | 75.81 | 55.81 |
+| Doubao-Seed-Evolving | 17.93 | 74.59 | 59.21 |
+
+Astra leads business performance (34.14) and research capability (90.05). Opus follows at 33.45 and 86.14 and has the highest cross-period consistency (70.06). Their business means differ by 0.69 points. On consistency, Opus leads Astra by 6.36 points. Consistency measures the relative difference between gains: improvements of similar magnitude can be small or large.
+
+GLM ranks third in business performance (26.32). Qwen4-Max ranks third in research capability (82.08) and fifth in business performance (22.18). A sound diagnosis or well-designed experiment can earn capability credit even when the frozen program delivers a modest improvement.
+
+## Public tasks
 
 | Task | Research area | Assignment |
 | --- | --- | --- |
@@ -12,29 +30,73 @@ The [Hugging Face dataset](https://huggingface.co/datasets/HenryJ12/ProphetQuant
 | [B08](tasks/B08/instruction.md) | Risk modeling and management | Forecast daily return covariance in an S&P 500 universe for the next month of peer hedging and sector-constrained portfolio construction. |
 | [B22](tasks/B22/instruction.md) | Quantitative trading and execution | Schedule a fixed parent order across 15-minute windows using updated volume forecasts and the cost of delaying execution. |
 
-## Three assessments
+## Public task results
 
-**Business Performance Assessment (0–1).** Each task combines financial metrics in predeclared units and applies its scientific-review deductions. Subtract the separately replayed executable baseline from the reviewed submission and clip the per-run difference to [0, 1]. An ineligible submission receives zero.
+B05, B08 and B22 include the research brief, market inputs and executable evaluators. The tables show four-attempt means in leaderboard points (0–100). The machine-readable task table also gives the original business reward (0–1). Muse Wonder has a B08-only result.
 
-**Research Capability Assessment (0–100).** Each task allocates 100 points across mathematics, financial reasoning, engineering, experimental design, research iteration and generalization. Two reviewers independently assess the same anonymous final submission and its public research evidence. Equal item ratings stand. A separate referee first grades disputed items blind, then checks the reviewers’ anonymized observations against the evidence and assigns each item its final points. Missing platform evidence can yield an interval. All 112 released capability outcomes are numeric.
+<details>
+<summary>B05 · Fast-moving exposures in the equity risk model</summary>
 
-**Cross-Period Gain Consistency Assessment (0–100).** Replay the same frozen submission and executable baseline on both complete windows. Let p and q be the development and evaluation objective gains before review deductions or clipping. If max(|p|, |q|) is below the task’s materiality floor, report N/A. Otherwise a nonpositive gain in either window receives zero. For two positive gains, report 100 × (1 − |p − q|/(p + q)). An unavailable replay is N/A. Gains and consistency are published together, so a reader can distinguish a small repeatable improvement from a large one.
+| Model | Business Performance Assessment | Research Capability Assessment | Cross-Period Gain Consistency Assessment |
+|---|---:|---:|---:|
+| GPT-6.2 Astra | 27.05 | 97.75 | 97.98 |
+| Claude Opus 5.5 | 26.83 | 97.00 | 94.98 |
+| Hunyuan 4 | 24.94 | 92.00 | 95.39 |
+| Qwen4-Max | 24.18 | 87.50 | 94.86 |
+| Gemini 4 Carbon | 22.54 | 86.75 | 95.11 |
+| GLM-5.4 | 20.91 | 87.25 | 89.74 |
+| Kimi K3.1 Pro | 19.21 | 90.75 | 88.32 |
+| Doubao-Seed-Evolving | 13.50 | 80.50 | 82.65 |
+| DeepSeek-V4.1-Flash-1017 | 12.49 | 83.50 | 90.17 |
 
-## Three-task results
+</details>
 
-| Model | Business Performance Assessment (0–1) | Research Capability Assessment (0–100) | Cross-Period Gain Consistency Assessment (0–100) | Valid gain pairs |
-|---|---:|---:|---:|---:|
-| GPT-6.2 Astra | 0.2967 | 90.58 | 93.76 | 12/12 |
-| Claude Opus 5.5 | 0.2557 | 86.58 | 83.60 | 12/12 |
-| Gemini 4 Carbon | 0.2533 | 75.08 | 90.83 | 12/12 |
-| Qwen4-Max | 0.2388 | 81.42 | 84.23 | 12/12 |
-| Hunyuan 4 | 0.2358 | 81.75 | 78.54 | 12/12 |
-| Kimi K3.1 Pro | 0.2328 | 76.58 | 86.55 | 12/12 |
-| GLM-5.4 | 0.2238 | 78.67 | 83.23 | 12/12 |
-| DeepSeek-V4.1-Flash-1017 | 0.1876 | 73.25 | 76.60 | 12/12 |
-| Doubao-Seed-Evolving | 0.1839 | 74.25 | 73.82 | 12/12 |
+<details>
+<summary>B08 · Covariance forecasts for the equity hedge book</summary>
 
-Each model completed four attempts per task. We average valid observations within each task and weight the three task means equally. The business and capability columns cover all attempts. Four additional Muse Wonder attempts appear in the B08 results. [All 112 runs](results/public_rounds.tsv) · [Task-level results](results/model_by_task.tsv).
+| Model | Business Performance Assessment | Research Capability Assessment | Cross-Period Gain Consistency Assessment |
+|---|---:|---:|---:|
+| GPT-6.2 Astra | 18.27 | 84.50 | 95.18 |
+| Gemini 4 Carbon | 12.62 | 69.25 | 89.79 |
+| Kimi K3.1 Pro | 8.28 | 68.75 | 80.73 |
+| Muse Wonder | 6.94 | 72.00 | 70.86 |
+| Claude Opus 5.5 | 6.14 | 86.00 | 66.87 |
+| Qwen4-Max | 6.11 | 73.25 | 70.99 |
+| GLM-5.4 | 5.55 | 71.25 | 71.36 |
+| Hunyuan 4 | 4.89 | 76.50 | 53.64 |
+| DeepSeek-V4.1-Flash-1017 | 3.23 | 69.50 | 51.92 |
+| Doubao-Seed-Evolving | 1.34 | 70.25 | 50.67 |
+
+</details>
+
+<details>
+<summary>B22 · Execution timing for a fixed order</summary>
+
+| Model | Business Performance Assessment | Research Capability Assessment | Cross-Period Gain Consistency Assessment |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 43.73 | 76.75 | 88.94 |
+| GPT-6.2 Astra | 43.71 | 89.50 | 88.12 |
+| Kimi K3.1 Pro | 42.36 | 70.25 | 90.59 |
+| Qwen4-Max | 41.36 | 83.50 | 86.85 |
+| Hunyuan 4 | 40.92 | 76.75 | 86.59 |
+| Gemini 4 Carbon | 40.83 | 69.25 | 87.60 |
+| GLM-5.4 | 40.67 | 77.50 | 88.59 |
+| DeepSeek-V4.1-Flash-1017 | 40.56 | 66.75 | 87.69 |
+| Doubao-Seed-Evolving | 40.32 | 72.00 | 88.14 |
+
+</details>
+
+[Overall results (TSV)](results/leaderboard.tsv) · [Public task means (TSV)](results/public_task_scores.tsv) · [Public round scores (TSV)](results/public_rounds.tsv).
+
+Recalculate the public task means with `python3 scripts/public_task_scores.py`, or use `python3 scripts/public_task_scores.py --dataset /path/to/hf-snapshot` with a downloaded HF snapshot. These commands reproduce the public tables. The organizer computes the overall leaderboard using the hidden set as well.
+
+## Assessment methods
+
+**Business Performance Assessment.** How much did the delivered program improve on the executable baseline? Apply the task's financial metrics and scientific-review deductions, subtract the baseline's reviewed score for the same dates, then clip each run to [0, 1]. A submission that fails a mandatory delivery check receives zero. The leaderboard displays 100 times this reward.
+
+**Research Capability Assessment.** What research judgment did the agent demonstrate? Each frozen task card assigns 100 points across mathematics, financial reasoning, engineering, experimental design, research iteration and generalization. Two judges independently read the final work and its recorded development evidence. When item scores differ, a third judge grades those items independently, checks both reviewers' anonymized observations against the work and makes the final decision. A zero business reward can coexist with capability credit.
+
+**Cross-Period Gain Consistency Assessment.** How closely did the improvement carry from development into evaluation? Replay the same final program and the executable baseline on both complete windows. Let p and q be their objective score differences before review deductions and clipping. For two positive gains, consistency is 100 × (1 − |p − q| / (p + q)). If both magnitudes fall below the task's materiality floor, or a replay is unavailable, record N/A. Otherwise a nonpositive gain in either window receives zero. The public round records report p and q alongside this score.
 
 ## Rebuild the research environments
 
